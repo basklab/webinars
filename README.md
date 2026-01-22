@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Webinar Schedule App
 
-## Getting Started
+Приложение для планирования вебинаров и сбора регистраций участников. Один администратор может создавать вебинары, пользователи могут регистрироваться на них.
 
-First, run the development server:
+## Возможности
+
+- **Публичная часть**: список вебинаров, страница регистрации, добавление в календарь
+- **Админ-панель**: создание/редактирование вебинаров, просмотр участников, экспорт в CSV
+- **Лимит участников**: опциональное ограничение количества мест
+- **Календарь**: кнопки "Добавить в Google Calendar" и скачивание .ics
+
+## Технологии
+
+- Next.js 14 (App Router)
+- TypeScript
+- SQLite + Drizzle ORM
+- Tailwind CSS
+
+## Установка
+
+### 1. Клонирование репозитория
+
+```bash
+git clone <repository-url>
+cd webinar-schedule-app
+```
+
+### 2. Установка зависимостей
+
+```bash
+npm install
+```
+
+### 3. Настройка переменных окружения
+
+```bash
+cp .env.example .env.local
+```
+
+Отредактируйте `.env.local` и установите пароль администратора:
+
+```
+ADMIN_PASSWORD=your_secure_password
+```
+
+### 4. Инициализация базы данных
+
+```bash
+npm run db:push
+```
+
+### 5. (Опционально) Заполнение тестовыми данными
+
+```bash
+npm run db:seed
+```
+
+Создаст 4 вебинара и ~19 регистраций для демонстрации.
+
+### 6. Запуск
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение будет доступно по адресу http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Использование
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| URL | Описание |
+|-----|----------|
+| `/` | Список предстоящих вебинаров |
+| `/webinar/:id` | Страница вебинара с формой регистрации |
+| `/admin` | Админ-панель (требуется пароль) |
+| `/admin/webinars/new` | Создание нового вебинара |
 
-## Learn More
+## Скрипты
 
-To learn more about Next.js, take a look at the following resources:
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Запуск в режиме разработки |
+| `npm run build` | Сборка для продакшена |
+| `npm run start` | Запуск продакшен-сборки |
+| `npm run db:push` | Применить схему к БД |
+| `npm run db:seed` | Заполнить тестовыми данными |
+| `npm run db:studio` | Открыть Drizzle Studio |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Структура проекта
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── page.tsx                 # Главная (список вебинаров)
+│   ├── webinar/[id]/            # Страница вебинара
+│   ├── admin/                   # Админ-панель
+│   └── api/                     # API роуты
+├── components/                  # React компоненты
+├── db/                          # Схема и подключение к БД
+└── lib/                         # Утилиты
+```
