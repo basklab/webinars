@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Панель администратора{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="min-h-screen bg-slate-100">
+    <nav class="bg-slate-800 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14">
+                <div class="flex items-center gap-6">
+                    <a href="{% url 'admin_dashboard' %}" class="font-semibold">Панель администратора</a>
+                    <a href="{% url 'webinar_list' %}" class="text-slate-300 hover:text-white text-sm">На сайт</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-slate-300 text-sm">{{ user.username }}</span>
+                    <a href="{% url 'admin_logout' %}" class="text-slate-300 hover:text-white text-sm">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

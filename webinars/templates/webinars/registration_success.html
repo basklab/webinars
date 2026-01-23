@@ -1,0 +1,26 @@
+<div class="bg-green-50 rounded-lg p-6 text-center">
+    <svg class="w-12 h-12 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <h3 class="text-lg font-semibold text-green-800 mb-2">Вы успешно зарегистрированы!</h3>
+    <p class="text-green-600">Добавьте вебинар в календарь, чтобы не пропустить.</p>
+
+    <div class="flex justify-center gap-3 mt-4">
+        <a href="{% url 'google_calendar_url' webinar.pk %}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors text-sm font-medium">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.5 3h-3V1.5a.75.75 0 00-1.5 0V3h-6V1.5a.75.75 0 00-1.5 0V3h-3A2.25 2.25 0 002.25 5.25v15a2.25 2.25 0 002.25 2.25h15a2.25 2.25 0 002.25-2.25v-15A2.25 2.25 0 0019.5 3zm.75 17.25a.75.75 0 01-.75.75h-15a.75.75 0 01-.75-.75V9h16.5v11.25zm0-12.75H3.75v-2.25a.75.75 0 01.75-.75h3V6a.75.75 0 001.5 0V4.5h6V6a.75.75 0 001.5 0V4.5h3a.75.75 0 01.75.75v2.25z" />
+            </svg>
+            Google Calendar
+        </a>
+        <a href="{% url 'download_ics' webinar.pk %}"
+           class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors text-sm font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Скачать .ics
+        </a>
+    </div>
+</div>

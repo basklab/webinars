@@ -1,0 +1,103 @@
+{% extends 'webinars/admin/base.html' %}
+
+{% block title %}{{ title }} - Панель администратора{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+    <div class="mb-6">
+        <a href="{% url 'admin_dashboard' %}" class="text-blue-600 hover:text-blue-800 text-sm">&larr; Назад к списку</a>
+        <h1 class="text-2xl font-bold text-slate-900 mt-2">{{ title }}</h1>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label for="id_title" class="block text-sm font-medium text-slate-700 mb-1">
+                    Название <span class="text-red-500">*</span>
+                </label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.title.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="id_description" class="block text-sm font-medium text-slate-700 mb-1">
+                    Описание <span class="text-red-500">*</span>
+                </label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.description.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="id_date" class="block text-sm font-medium text-slate-700 mb-1">
+                        Дата <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.date }}
+                    {% if form.date.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.date.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label for="id_time" class="block text-sm font-medium text-slate-700 mb-1">
+                        Время <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.time }}
+                    {% if form.time.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.time.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="id_duration" class="block text-sm font-medium text-slate-700 mb-1">
+                        Длительность (мин) <span class="text-red-500">*</span>
+                    </label>
+                    {{ form.duration }}
+                    {% if form.duration.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.duration.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label for="id_max_participants" class="block text-sm font-medium text-slate-700 mb-1">
+                        Макс. участников
+                    </label>
+                    {{ form.max_participants }}
+                    <p class="mt-1 text-xs text-slate-500">Оставьте пустым для неограниченного количества</p>
+                    {% if form.max_participants.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.max_participants.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <label for="id_link" class="block text-sm font-medium text-slate-700 mb-1">
+                    Ссылка на вебинар
+                </label>
+                {{ form.link }}
+                <p class="mt-1 text-xs text-slate-500">Zoom, Google Meet или другой сервис</p>
+                {% if form.link.errors %}
+                <p class="mt-1 text-sm text-red-600">{{ form.link.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="flex items-center gap-3 pt-4">
+                <button type="submit"
+                        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    {% if webinar %}Сохранить{% else %}Создать{% endif %}
+                </button>
+                <a href="{% url 'admin_dashboard' %}"
+                   class="text-slate-600 hover:text-slate-800">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

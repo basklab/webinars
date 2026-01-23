@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в панель администратора</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h1 class="text-2xl font-bold text-slate-900 text-center mb-6">Панель администратора</h1>
+
+            {% if form.non_field_errors %}
+            <div class="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm mb-4">
+                {% for error in form.non_field_errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                <div>
+                    <label for="id_username" class="block text-sm font-medium text-slate-700 mb-1">
+                        Логин
+                    </label>
+                    <input type="text" name="username" id="id_username" required autofocus
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    {% if form.username.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.username.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="id_password" class="block text-sm font-medium text-slate-700 mb-1">
+                        Пароль
+                    </label>
+                    <input type="password" name="password" id="id_password" required
+                           class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                    {% if form.password.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.password.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    Войти
+                </button>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-slate-500">
+                <a href="{% url 'webinar_list' %}" class="text-blue-600 hover:text-blue-800">Вернуться на сайт</a>
+            </p>
+
+            {% if debug %}
+            <div class="mt-4 pt-4 border-t border-slate-200">
+                <p class="text-xs text-slate-400 text-center mb-2">Режим разработки</p>
+                <button type="button" onclick="fillTestCredentials()"
+                        class="w-full bg-slate-100 text-slate-600 py-2 px-4 rounded-lg hover:bg-slate-200 transition-colors text-sm">
+                    Войти как тестовый админ
+                </button>
+            </div>
+            <script>
+                function fillTestCredentials() {
+                    document.getElementById('id_username').value = 'admin';
+                    document.getElementById('id_password').value = 'admin';
+                    document.querySelector('form').submit();
+                }
+            </script>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

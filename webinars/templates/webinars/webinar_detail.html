@@ -1,0 +1,81 @@
+{% extends 'webinars/base.html' %}
+
+{% block title %}{{ webinar.title }} - Вебинары{% endblock %}
+
+{% block content %}
+<header class="bg-white shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-6">
+        <a href="{% url 'webinar_list' %}" class="text-blue-600 hover:text-blue-800 text-sm mb-2 inline-block">&larr; Назад к списку</a>
+        <h1 class="text-2xl font-bold text-slate-900">{{ webinar.title }}</h1>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="prose prose-slate max-w-none">
+            <p class="text-slate-600 whitespace-pre-line">{{ webinar.description }}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 mt-6 pt-6 border-t border-slate-200 text-slate-600">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>{{ webinar.date|date:"j E Y" }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ webinar.time|time:"H:i" }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ webinar.duration }} минут</span>
+            </div>
+            {% if webinar.max_participants %}
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span>{{ webinar.registration_count }} / {{ webinar.max_participants }} участников</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Calendar buttons -->
+        <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-slate-200">
+            <a href="{% url 'google_calendar_url' webinar.pk %}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors text-sm font-medium">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.5 3h-3V1.5a.75.75 0 00-1.5 0V3h-6V1.5a.75.75 0 00-1.5 0V3h-3A2.25 2.25 0 002.25 5.25v15a2.25 2.25 0 002.25 2.25h15a2.25 2.25 0 002.25-2.25v-15A2.25 2.25 0 0019.5 3zm.75 17.25a.75.75 0 01-.75.75h-15a.75.75 0 01-.75-.75V9h16.5v11.25zm0-12.75H3.75v-2.25a.75.75 0 01.75-.75h3V6a.75.75 0 001.5 0V4.5h6V6a.75.75 0 001.5 0V4.5h3a.75.75 0 01.75.75v2.25z" />
+                </svg>
+                Google Calendar
+            </a>
+            <a href="{% url 'download_ics' webinar.pk %}"
+               class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors text-sm font-medium">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Скачать .ics
+            </a>
+        </div>
+    </div>
+
+    <!-- Registration form -->
+    <div class="mt-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-xl font-semibold text-slate-900 mb-4">Регистрация</h2>
+        <div id="registration-form">
+            {% include 'webinars/registration_form.html' %}
+        </div>
+    </div>
+</main>
+
+<footer class="max-w-4xl mx-auto px-4 py-8 text-center text-slate-500 text-sm">
+    <a href="{% url 'admin_dashboard' %}" class="hover:text-slate-700">Панель администратора</a>
+</footer>
+{% endblock %}
