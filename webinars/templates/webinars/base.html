@@ -8,6 +8,14 @@
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+    <header class="bg-emerald-700 text-white py-3 px-6 shadow-md">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <a href="{% url 'webinar_list' %}" class="text-xl font-bold tracking-wide">Django</a>
+            <nav class="text-sm text-emerald-100">
+                <a href="{% url 'admin_login' %}" class="hover:text-white">Админ</a>
+            </nav>
+        </div>
+    </header>
     {% block content %}{% endblock %}
 </body>
 </html>
