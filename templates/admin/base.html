@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen">
+    <!-- Admin navbar -->
+    <nav class="bg-slate-800 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-6">
+                    <a href="/admin" class="font-semibold text-lg">Админ-панель</a>
+                    <a href="/" class="text-slate-300 hover:text-white text-sm">Перейти на сайт</a>
+                </div>
+                <a href="/admin/logout" class="text-slate-300 hover:text-white text-sm">Выйти</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        {% block admin_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

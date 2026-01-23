@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Участники - {{ webinar.title }}{% endblock %}
+
+{% block admin_content %}
+<a href="/admin" class="inline-flex items-center text-slate-600 hover:text-slate-800 mb-6">
+    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Назад к списку
+</a>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+    <div class="flex justify-between items-start">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800 mb-2">{{ webinar.title }}</h1>
+            <p class="text-slate-600">
+                {{ webinar.date|format_date_russian }}, {{ webinar.time }} &middot;
+                {{ webinar.duration|format_duration }}
+            </p>
+        </div>
+        <div class="flex gap-2">
+            <a href="/admin/webinars/{{ webinar.id }}/edit"
+               class="px-4 py-2 text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors">
+                Редактировать
+            </a>
+            {% if registrations %}
+            <a href="/admin/webinars/{{ webinar.id }}/export"
+               class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                Экспорт CSV
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200">
+    <div class="px-6 py-4 border-b border-slate-200">
+        <h2 class="text-lg font-semibold text-slate-800">
+            Участники
+            <span class="text-slate-500 font-normal">
+                ({{ registrations|length }}{% if webinar.max_participants %}/{{ webinar.max_participants }}{% endif %})
+            </span>
+        </h2>
+    </div>
+
+    {% if registrations %}
+    <table class="w-full">
+        <thead class="bg-slate-50 border-b border-slate-200">
+            <tr>
+                <th class="px-6 py-3 text-left text-sm font-medium text-slate-600">#</th>
+                <th class="px-6 py-3 text-left text-sm font-medium text-slate-600">Имя</th>
+                <th class="px-6 py-3 text-left text-sm font-medium text-slate-600">Email</th>
+                <th class="px-6 py-3 text-left text-sm font-medium text-slate-600">Дата регистрации</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+            {% for reg in registrations %}
+            <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4 text-slate-500">{{ loop.index }}</td>
+                <td class="px-6 py-4 font-medium text-slate-800">{{ reg.name }}</td>
+                <td class="px-6 py-4 text-slate-600">
+                    <a href="mailto:{{ reg.email }}" class="hover:text-blue-600">{{ reg.email }}</a>
+                </td>
+                <td class="px-6 py-4 text-slate-500">
+                    {{ reg.created_at.strftime('%d.%m.%Y %H:%M') if reg.created_at else '-' }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="px-6 py-12 text-center text-slate-500">
+        Пока нет зарегистрированных участников
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

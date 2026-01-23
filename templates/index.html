@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Предстоящие вебинары | HTMX + FastAPI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-slate-800 mb-8">Предстоящие вебинары <span class="text-lg font-normal text-slate-500">| HTMX + FastAPI</span></h1>
+
+    {% if webinars %}
+    <div class="grid gap-6">
+        {% for webinar in webinars %}
+        <a href="/webinar/{{ webinar.id }}" class="block bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md hover:border-slate-300 transition-all">
+            <div class="flex justify-between items-start gap-4">
+                <div class="flex-1">
+                    <h2 class="text-xl font-semibold text-slate-800 mb-2">{{ webinar.title }}</h2>
+                    <p class="text-slate-600 mb-4 line-clamp-2">{{ webinar.description[:150] }}{% if webinar.description|length > 150 %}...{% endif %}</p>
+                    <div class="flex flex-wrap gap-4 text-sm text-slate-500">
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            {{ webinar.date|format_date_russian }}
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            {{ webinar.time }}
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            {{ webinar.duration|format_duration }}
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            {% if webinar.max_participants %}
+                                {{ webinar.registration_count }}/{{ webinar.max_participants }}
+                            {% else %}
+                                {{ webinar.registration_count }} участников
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+                <div class="flex-shrink-0">
+                    {% if webinar.is_full %}
+                    <span class="px-3 py-1 bg-red-100 text-red-700 text-sm font-medium rounded-full">Мест нет</span>
+                    {% else %}
+                    <span class="px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">Открыта регистрация</span>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12 bg-white rounded-xl border border-slate-200">
+        <svg class="w-16 h-16 mx-auto text-slate-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        <p class="text-slate-500 text-lg">Пока нет запланированных вебинаров</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

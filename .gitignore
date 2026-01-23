@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.eggs/
+*.egg-info/
+*.egg
+dist/
+build/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Misc
+.DS_Store
+*.pem
+
+# Env files
+.env*
+!.env.example
+
+# Database
+sqlite.db
+*.db
+
+# Node (legacy, can remove if desired)
+node_modules/
+/.next/
+/out/
+.vercel
