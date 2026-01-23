@@ -38,6 +38,14 @@ export default async function Home() {
         <div className="max-w-4xl mx-auto px-4 py-6">
           <h1 className="text-2xl font-bold text-slate-900">Вебинары</h1>
           <p className="text-slate-600 mt-1">Выберите вебинар и зарегистрируйтесь</p>
+          <div className="flex flex-wrap gap-2 mt-4">
+            <span className="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Next.js 16</span>
+            <span className="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">React 19</span>
+            <span className="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">TypeScript</span>
+            <span className="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Tailwind CSS</span>
+            <span className="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">Drizzle ORM</span>
+            <span className="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">SQLite</span>
+          </div>
         </div>
       </header>
 

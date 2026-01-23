@@ -28,7 +28,7 @@ cd webinar-schedule-app
 ### 2. Установка зависимостей
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 3. Настройка переменных окружения
@@ -46,13 +46,13 @@ ADMIN_PASSWORD=your_secure_password
 ### 4. Инициализация базы данных
 
 ```bash
-npm run db:push
+pnpm db:push
 ```
 
 ### 5. (Опционально) Заполнение тестовыми данными
 
 ```bash
-npm run db:seed
+pnpm db:seed
 ```
 
 Создаст 4 вебинара и ~19 регистраций для демонстрации.
@@ -60,7 +60,7 @@ npm run db:seed
 ### 6. Запуск
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Приложение будет доступно по адресу http://localhost:3000
@@ -78,12 +78,12 @@ npm run dev
 
 | Команда | Описание |
 |---------|----------|
-| `npm run dev` | Запуск в режиме разработки |
-| `npm run build` | Сборка для продакшена |
-| `npm run start` | Запуск продакшен-сборки |
-| `npm run db:push` | Применить схему к БД |
-| `npm run db:seed` | Заполнить тестовыми данными |
-| `npm run db:studio` | Открыть Drizzle Studio |
+| `pnpm dev` | Запуск в режиме разработки |
+| `pnpm build` | Сборка для продакшена |
+| `pnpm start` | Запуск продакшен-сборки |
+| `pnpm db:push` | Применить схему к БД |
+| `pnpm db:seed` | Заполнить тестовыми данными |
+| `pnpm db:studio` | Открыть Drizzle Studio |
 
 ## Структура проекта
 
